@@ -1,3 +1,4 @@
+#task-1
 card = 20000
 trip = 3400
 trips = ["home-university", "university-bazaar", "bazaar-gym", "gym-home"]
