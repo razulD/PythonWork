@@ -1,17 +1,24 @@
-# 5. weather week
-temps = [-2, 1, 4, 3, -1, 0, 5]
+temps = [-3, 2, 6, 4, -1, 0, 8]
 
-warmest = max(temps)
-coldest = min(temps)
+warmest = temps[0]
+coldest = temps[0]
+warmest_day = 1
+coldest_day = 1
 below_zero = 0
 above_zero = []
 
-for t in temps:
+for day, t in enumerate(temps, start=1):
+    if t > warmest:
+        warmest = t
+        warmest_day = day
+    if t < coldest:
+        coldest = t
+        coldest_day = day
     if t < 0:
         below_zero += 1
     elif t > 0:
         above_zero.append(t)
 
-print(f"Warmest: day {temps.index(warmest) + 1} ({warmest}°C), Coldest: day {temps.index(coldest) + 1} ({coldest}°C)")
-print("Days below zero:", below_zero)
-print("Above zero:", above_zero)
+print(f"Warmest: day {warmest_day} ({warmest}°C), Coldest: day {coldest_day} ({coldest}°C)")
+print(f"Days below zero: {below_zero}")
+print(f"Above zero: {above_zero}")

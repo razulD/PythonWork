@@ -1,13 +1,12 @@
-# 8. vocab trainer
 words = {"olma": "apple", "kitob": "book", "quyosh": "sun", "daryo": "river"}
 answers = {"olma": "apple", "kitob": "notebook", "quyosh": "sun", "daryo": "sea"}
 
 score = 0
 for uz, eng in words.items():
-    user_ans = answers.get(uz)
+    user_ans = answers.get(uz, "")
     if user_ans == eng:
         score += 1
-        print(uz, "->", user_ans, "✓")
+        print(f"{uz} -> {user_ans} ✓")
     else:
         print(f"{uz} -> {user_ans} ✗ (correct: {eng})")
 

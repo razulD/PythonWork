@@ -1,14 +1,15 @@
-# 11. text analyzer
-def analyze_text(text):
+def analyze(text):
     words = text.lower().split()
-    longest = max(words, key=len)
+    longest = ""
     counts = {}
 
     for w in words:
+        if len(w) > len(longest):
+            longest = w
         counts[w] = counts.get(w, 0) + 1
 
-    print("Words:", len(words))
-    print("Longest word:", longest)
-    print("Counts:", counts)
+    print(f"Words: {len(words)}")
+    print(f"Longest word: {longest}")
+    print(f"Counts: {counts}")
 
-analyze_text("Bu yil qish sovuq keldi lekin bu yil qor kam")
+analyze("Bu yil qish sovuq keldi lekin bu yil qor kam")

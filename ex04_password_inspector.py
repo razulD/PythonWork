@@ -1,15 +1,14 @@
-# 4. password check
-passwords = ["qwerty", "Tash2026!", "a1", "KattaQurgon99"]
+passwords = ["secret", "Samarkand2026", "b9", "FerganaValley7"]
 
 for pwd in passwords:
-    has_num = any(c.isdigit() for c in pwd)
+    has_digit = any(c.isdigit() for c in pwd)
     has_upper = any(c.isupper() for c in pwd)
 
     if len(pwd) < 8:
-        print(pwd + " -> WEAK (shorter than 8)")
-    elif not has_num:
-        print(pwd + " -> WEAK (no digit)")
+        print(f"{pwd} -> WEAK (shorter than 8)")
+    elif not has_digit:
+        print(f"{pwd} -> WEAK (no digit)")
     elif not has_upper:
-        print(pwd + " -> WEAK (no uppercase)")
+        print(f"{pwd} -> WEAK (no uppercase)")
     else:
-        print(pwd + " -> STRONG")
+        print(f"{pwd} -> STRONG")

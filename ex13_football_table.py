@@ -1,25 +1,24 @@
-# 13. football table
-games = [
+results = [
     ("Paxtakor", "Navbahor", 2, 1),
     ("Bunyodkor", "Paxtakor", 0, 0),
-    ("Navbahor", "Bunyodkor", 3, 2),
+    ("Navbahor", "Bunyodkor", 3, 2)
 ]
 
 points = {}
-for team1, team2, g1, g2 in games:
-    points.setdefault(team1, 0)
-    points.setdefault(team2, 0)
+for home, away, g1, g2 in results:
+    points.setdefault(home, 0)
+    points.setdefault(away, 0)
 
     if g1 > g2:
-        points[team1] += 3
+        points[home] += 3
     elif g2 > g1:
-        points[team2] += 3
+        points[away] += 3
     else:
-        points[team1] += 1
-        points[team2] += 1
+        points[home] += 1
+        points[away] += 1
 
 table = sorted(points.items(), key=lambda item: item[1], reverse=True)
 
-for rank, (team, pts) in enumerate(table, 1):
+for rank, (team, pts) in enumerate(table, start=1):
     word = "pt" if pts == 1 else "pts"
     print(f"{rank}. {team} - {pts} {word}")
